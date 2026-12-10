@@ -53,7 +53,7 @@ function clean(p) {
     if (!/^https?:$/.test(u.protocol)) throw new Error('Use apenas URLs http(s).');
     return { label: String(x.label || '').trim().slice(0, 80) || u.hostname, url: u.href };
   });
-  return { name, description: String(p.description || '').trim().slice(0, 300), pages };
+  return { name, description: String(p.description || '').trim().slice(0, 300), pages, ...(p.fav ? { fav: true } : {}) };
 }
 
 export default async function handler(req, res) {

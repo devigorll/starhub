@@ -10,10 +10,16 @@ Em vez de editar o código do portfólio a cada novo projeto, você entra no pai
 - Cada card funciona como uma pasta que expande com animação e lista as páginas vinculadas, com botão para abrir em nova aba.
 - Criar, editar e excluir projetos (com confirmação), cada um com várias URLs.
 - Tema claro (padrão) e escuro, com preferência salva. Fundo estrelado nos dois temas: estrelas cinzas sobre branco no claro e claras sobre azul-preto no escuro.
+- Busca instantânea por projeto, descrição ou página (atalhos `/` e `Ctrl+K`; Enter abre a primeira página encontrada).
+- Favoritos com filtro próprio, salvos no catálogo.
+- Últimos acessos: atalhos para as páginas abertas recentemente (guardados no navegador).
+- Copiar o link de uma página e abrir todas as páginas de um projeto de uma vez.
+- Exportar backup do catálogo em JSON pelo menu.
 - Estados vazios, avisos de ação e layout adaptado a celular, tablet e desktop.
 
 ## Design e desempenho
-- Visual minimalista inspirado na Apple: fonte do sistema (SF Pro no Apple, sem webfonts), paleta cinza/branco/preto, um único acento azul discreto e nenhum brilho, neon ou blur.
+- Visual minimalista, paleta cinza/branco/preto e um único acento de cor, sem brilho, neon ou blur.
+- Tipografia: **Star Jedi** (Boba Fonts, gratuita) na marca e nos títulos, no estilo das letras de Star Wars, e **Exo 2** (SIL OFL) no texto. As duas ficam em `public/fonts/` (woff2), sem depender de serviços externos.
 - Céu estrelado em um único `<canvas>` desenhado uma vez (de novo só ao trocar tema ou largura), com deriva lenta feita só por `transform` na GPU. Respeita `prefers-reduced-motion`.
 - Animações limitam-se a cor, opacidade e transform; cards são opacos e isolados com `contain`.
 

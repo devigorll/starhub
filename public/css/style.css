@@ -1,7 +1,10 @@
+/* Fontes: Star Jedi (Boba Fonts, gratuita) na marca e títulos; Exo 2 (OFL) no texto. Ambas hospedadas aqui. */
+@font-face{font-family:"Star Jedi";src:url(/fonts/starjedi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Exo 2";src:url(/fonts/exo2-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Tokens. Cor de destaque centralizada: só [data-accent] muda --ac-l/--ac-d. */
 :root{--bg:#fff;--surface:#f5f5f7;--surface2:#ebebed;--line:#d2d2d7;--text:#1d1d1f;--muted:#6e6e73;--danger:#d70015;--star:110 110 120;
 --ac-l:#0071e3;--ac-d:#0a84ff;--accent:var(--ac-l);--on-accent:#fff;
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ease:cubic-bezier(.4,0,.2,1);--pad:clamp(1rem,4vw,2.5rem)}
+--font:"Exo 2",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:"Star Jedi","Exo 2",sans-serif;--ease:cubic-bezier(.4,0,.2,1);--pad:clamp(1rem,4vw,2.5rem)}
 [data-theme=dark]{--bg:#000;--surface:#161618;--surface2:#232326;--line:#2c2c2e;--text:#f5f5f7;--muted:#98989d;--danger:#ff453a;--star:235 240 255;--accent:var(--ac-d)}
 [data-accent=blue],.sw[data-c=blue]{--ac-l:#0071e3;--ac-d:#0a84ff}
 [data-accent=red],.sw[data-c=red]{--ac-l:#d70015;--ac-d:#e5443a}
@@ -10,10 +13,14 @@
 [data-accent=orange],.sw[data-c=orange]{--ac-l:#c93400;--ac-d:#e0701a}
 [data-accent=pink],.sw[data-c=pink]{--ac-l:#d30f5e;--ac-d:#e0457b}
 [data-accent=graphite],.sw[data-c=graphite]{--ac-l:#636366;--ac-d:#8e8e93}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;transition:background-color .25s var(--ease),color .25s var(--ease);overflow-x:hidden}
 h1,h2,h3,.brand{font-weight:600;letter-spacing:-.02em;margin:0}
 h1{font-size:1.9rem;letter-spacing:-.03em}
+/* Títulos no estilo Star Wars: Star Jedi em minúsculas gera as letras do logo */
+h1,.brand span,.login-brand h1,dialog h2,.empty h2{font-family:var(--display);font-weight:400;text-transform:lowercase;letter-spacing:.03em;line-height:1.1}
+h1{font-size:2.1rem}.brand span{font-size:1.25rem}
+.card-head h3{font-family:var(--display);font-weight:400;text-transform:lowercase;letter-spacing:.04em;font-size:1.08rem;line-height:1.25;overflow-wrap:anywhere}
 #space{position:fixed;top:0;left:0;width:100%;z-index:-1;pointer-events:none;will-change:transform;animation:drift 240s linear infinite}
 @keyframes drift{to{transform:translate3d(0,-50%,0)}}
 button,input,textarea{font:inherit;color:inherit}
@@ -49,6 +56,31 @@ main{max-width:1040px;margin:0 auto;padding:1.5rem var(--pad) calc(6.5rem + env(
 .card-foot{display:flex;gap:.5rem;padding:.4rem 1.1rem 1.1rem}.card-foot .btn{flex:1;background:var(--bg)}
 .empty{text-align:center;padding:3.5rem 1rem;border:1px dashed var(--line);border-radius:18px;color:var(--muted);background:var(--bg)}
 .empty .icon{width:36px;height:36px;margin-bottom:1rem}.empty h2{color:var(--text);margin-bottom:.4rem}
+/* Busca, filtros e últimos acessos */
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.search{flex:1 1 260px;position:relative;display:block;color:var(--muted)}
+.search .icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);pointer-events:none}
+.search input{padding-left:2.6rem;padding-right:2.8rem;border-radius:980px;background:var(--surface);min-height:44px}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);font:500 .75rem var(--font);border:1px solid var(--line);border-radius:6px;padding:.05rem .45rem;color:var(--muted);pointer-events:none}
+.search input:not(:placeholder-shown)~kbd{display:none}
+.chips{display:flex;gap:.4rem}
+.chip{min-height:44px;padding:0 1rem;border-radius:980px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;transition:background-color .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.recent{display:flex;gap:.45rem;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 1.1rem;padding:.1rem 0}
+.recent::-webkit-scrollbar{display:none}
+.recent>span{color:var(--muted);font-size:.82rem;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;margin-right:.2rem}
+.recent a{white-space:nowrap;font-size:.85rem;color:var(--text);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:980px;padding:.35rem .85rem;transition:border-color .2s}
+.recent a:hover{border-color:var(--accent)}.recent a small{color:var(--muted)}
+.recent button{border:0;background:none;color:var(--muted);cursor:pointer;padding:.3rem;display:grid;place-items:center;border-radius:50%}
+.recent button .icon{width:15px;height:15px}
+.star-mark{color:var(--accent);display:inline-flex;vertical-align:-1px;margin-left:.4rem}.star-mark .icon{fill:currentColor;width:14px;height:14px}
+.pages li.all{justify-content:flex-end;padding:.5rem 0}
+.link{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;border:0;background:none;color:var(--accent);cursor:pointer;font-size:.9rem;font-weight:500;padding:0 .2rem}
+.link:hover{text-decoration:underline}
+.card-foot .btn.fav{flex:none;width:44px}.btn.fav[aria-pressed=true]{color:var(--accent)}.btn.fav[aria-pressed=true] .icon{fill:currentColor}
+.pages .copy{width:40px;min-height:40px;background:none;color:var(--muted)}.pages .copy:hover{color:var(--text)}
+mark{background:none;color:var(--accent);font-weight:600}
 /* Botão flutuante no celular; vira botão comum no desktop */
 .fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:6;min-height:54px;padding:0 1.4rem;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .fab[hidden]{display:none}
@@ -57,7 +89,7 @@ main{max-width:1040px;margin:0 auto;padding:1.5rem var(--pad) calc(6.5rem + env(
 .organizing .card:nth-child(2n){animation-duration:.31s;animation-direction:alternate-reverse}
 .organizing .card:nth-child(3n){animation-delay:-.1s}
 @keyframes wiggle{from{rotate:-.7deg}to{rotate:.7deg}}
-.organizing .panel,.organizing .card-foot{display:none}
+.organizing .panel,.organizing .card-foot,.organizing .tools,.organizing .recent{display:none}
 .organizing .card-head{height:84px;align-items:center;cursor:grab}
 .organizing .card-head p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .organizing .card.dragging{transition:none;animation:none;z-index:10;cursor:grabbing;box-shadow:0 14px 34px rgba(0,0,0,.3);border-color:var(--muted)}
@@ -92,11 +124,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1rem}
 .login form{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.75rem;display:grid;gap:1rem}
-.login-brand{display:grid;justify-items:center;gap:.6rem;margin-bottom:.5rem}.login-brand h1{font-size:1.4rem}
+.login-brand{display:grid;justify-items:center;gap:.6rem;margin-bottom:.5rem}.login-brand h1{font-size:2rem}
 .corner{position:fixed;top:calc(1rem + env(safe-area-inset-top));right:1rem}
 @media(min-width:640px){
  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
- main{padding-top:2.5rem;padding-bottom:4rem}h1{font-size:2.3rem}.btn{min-height:40px}.icon-btn{width:40px}
+ main{padding-top:2.5rem;padding-bottom:4rem}h1{font-size:2.8rem}.btn{min-height:40px}.icon-btn{width:40px}
  .fab{position:static;box-shadow:none;min-height:40px;padding:0 1.15rem}.top{display:flex;justify-content:space-between;align-items:end;gap:1rem}
  .row{grid-template-columns:1fr 1.4fr auto}.row input:nth-child(2){grid-column:auto;order:0}
  dialog{width:min(540px,94vw);margin:auto;border-radius:22px}.end{justify-content:flex-end}.end .btn{flex:none}
@@ -104,3 +136,4 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)}
 }
 @media(hover:hover){.card:hover{border-color:var(--muted)}}
 @media(prefers-reduced-motion:reduce){#space{animation:none}.organizing .card{animation:none;outline:1px dashed var(--muted)}*{transition-duration:.01ms!important}}
+@media(hover:none){.search kbd{display:none}}

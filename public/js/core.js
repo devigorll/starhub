@@ -5,7 +5,9 @@ const P = {
   out:'<path d="M15 4h5v5M20 4l-9 9M18 14v5H5V6h5"/>', logout:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
-  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', sort:'<path d="M8 4v16M8 4L5 7M8 4l3 3M16 20V4M16 20l-3-3M16 20l3-3"/>', reset:'<path d="M4 12a8 8 0 108-8H7M7 4L4.5 6.5 7 9"/>'
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', sort:'<path d="M8 4v16M8 4L5 7M8 4l3 3M16 20V4M16 20l-3-3M16 20l3-3"/>', reset:'<path d="M4 12a8 8 0 108-8H7M7 4L4.5 6.5 7 9"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 export const icon = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
